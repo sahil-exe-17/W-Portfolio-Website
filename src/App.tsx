@@ -8,6 +8,7 @@ import { CursorProvider } from './context/CursorContext';
 import { HeaderNav } from './components/HeaderNav';
 import { HeroSection } from './components/HeroSection';
 import { VelocityMarquee } from './components/VelocityMarquee';
+import { AboutMeSection } from './components/AboutMeSection';
 import { BentoProjectsSection } from './components/BentoProjectsSection';
 import { NeuralSignalBus } from './components/NeuralSignalBus';
 import { LinksMatrixSection } from './components/LinksMatrixSection';
@@ -62,6 +63,24 @@ const HomePage: React.FC<{
           start: 'top 25%',
           end: 'bottom top',
           scrub: 0.6,
+        },
+      });
+
+      // About HUD 3D Card Reveals
+      gsap.from('.about-card-reveal', {
+        y: 56,
+        rotateX: 12,
+        scale: 0.92,
+        opacity: 0,
+        transformPerspective: 1100,
+        duration: 0.85,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.about-section-trigger',
+          start: 'top 84%',
+          once: true,
         },
       });
 
@@ -167,6 +186,7 @@ const HomePage: React.FC<{
     <div ref={containerRef}>
       <HeroSection onOpenCommandPalette={onOpenCommandPalette} />
       <VelocityMarquee />
+      <AboutMeSection />
       <BentoProjectsSection activeFilter={activeFilter} onClearFilter={onClearFilter} />
       <NeuralSignalBus />
       <LinksMatrixSection onNotify={onNotify} />

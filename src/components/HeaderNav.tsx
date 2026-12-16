@@ -45,6 +45,14 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenCommandPalette }) =>
             >
               OVERVIEW
             </Link>
+            <a
+              href="/#about"
+              onMouseEnter={() => setLabel('ABOUT')}
+              onMouseLeave={() => setLabel(null)}
+              className="px-3 py-1.5 text-xs font-medium tracking-[0.16em] uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              ABOUT
+            </a>
             <Link
               to="/works"
               onMouseEnter={() => setLabel('WORKS')}
