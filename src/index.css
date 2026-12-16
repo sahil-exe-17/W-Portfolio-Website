@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+:root,
+html.dark {
+  --bg-canvas: #000000;
+  --bg-card: #080808;
+  --bg-surface: #030303;
+  --border-hairline: #242424;
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d4;
+  --text-muted: #737373;
+  --invert-bg: #ffffff;
+  --invert-text: #000000;
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-canvas: #ffffff;
+  --bg-card: #fafafa;
+  --bg-surface: #f3f3f3;
+  --border-hairline: #d4d4d4;
+  --text-primary: #000000;
+  --text-secondary: #262626;
+  --text-muted: #525252;
+  --invert-bg: #000000;
+  --invert-text: #ffffff;
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-hairline);
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Syne', 'Space Grotesk', sans-serif;
+    font-weight: 800;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: var(--invert-bg);
+    color: var(--invert-text);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* Architectural noise overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.025;
+  background-image: radial-gradient(var(--text-primary) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Outlined stroke text with animated light sweep */
+.text-stroke-monochrome {
+  -webkit-text-stroke: 1.5px var(--text-primary);
+  color: transparent;
+  position: relative;
+}
+
+@keyframes sweepLight {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.text-stroke-sweep {
+  -webkit-text-stroke: 1.5px var(--text-primary);
+  color: transparent;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    var(--text-primary) 48%,
+    var(--text-primary) 52%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: sweepLight 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-stroke-sweep {
+    animation: none;
+  }
+}
+
+/* Vinyl spin animation */
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: vinylSpin 6s linear infinite;
+}
+
+.animate-vinyl-paused {
+  animation: vinylSpin 6s linear infinite;
+  animation-play-state: paused;
+}
+
+@keyframes lyricLineIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-lyric-line {
+  animation: lyricLineIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kineticWordIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) rotateX(-45deg) scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) rotateX(5deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-kinetic-word {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  will-change: transform, opacity;
+  animation: kineticWordIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Global Audio Beat-Reactive Dance (GPU transform only, reset to 0 on pause) */
+.beat-dance-hero,
+.beat-dance-portrait,
+.beat-dance-lyric {
+  will-change: transform;
+  transition: transform 0.14s ease-out;
+}
+
+/* 45-degree chamfered HUD card clip-path */
+.chamfer-card {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% 100%,
+    22px 100%,
+    0 calc(100% - 22px)
+  );
+}
+
+.chamfer-card-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+/* Marquee track */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
